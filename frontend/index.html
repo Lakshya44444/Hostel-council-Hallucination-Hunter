@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hallucination Hunter — AI Fact-Checker</title>
+  <meta name="description" content="Automated fact-checking and hallucination detection for LLM-generated text. Upload source documents and verify AI outputs in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <!-- Animated background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ─── TOP BAR ─────────────────────────────────────────── -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+          <path d="M11 8v6M8 11h6"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Hallucination Hunter</span>
+        <span class="brand-tag">AI Fact-Checker</span>
+      </div>
+    </div>
+
+    <!-- Trust Score Meter -->
+    <div class="trust-meter" id="trustMeter" aria-label="Trust Score Meter">
+      <div class="trust-label">Trust Score</div>
+      <div class="trust-bar-wrap">
+        <div class="trust-bar" id="trustBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="trust-fill" id="trustFill"></div>
+          <span class="trust-pct" id="trustPct">—</span>
+        </div>
+      </div>
+      <div class="trust-stats" id="trustStats">
+        <span class="stat-badge supported" id="statSupported">✓ 0 Supported</span>
+        <span class="stat-badge contradicted" id="statContradicted">✗ 0 Contradicted</span>
+        <span class="stat-badge unverifiable" id="statUnverifiable">? 0 Unverifiable</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-ghost" id="btnDemo" title="Load demo data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MAIN PANELS ───────────────────────────────────────── -->
+  <main class="panels" id="mainPanels">
+
+    <!-- LEFT PANEL: LLM Output -->
+    <section class="panel panel-left" id="panelLeft" aria-label="LLM Output Panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon left-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          LLM Output
+        </div>
+        <div class="panel-subtitle">Paste AI-generated text to verify</div>
+      </div>
+
+      <div class="panel-body">
+        <!-- Input mode -->
+        <div id="inputMode">
+          <div class="textarea-wrap">
+            <textarea
+              id="llmInput"
+              class="llm-textarea"
+              placeholder="Paste the LLM-generated text you want to fact-check here…&#10;&#10;Example: a paragraph from ChatGPT, Claude, or any AI assistant about a topic you have source documents for."
+              aria-label="LLM output text to fact-check"
+              rows="14"
+            ></textarea>
+            <div class="textarea-footer">
+              <span class="char-count" id="charCount">0 characters</span>
+              <button class="btn-clear" id="btnClear" title="Clear text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-verify" id="btnVerify" aria-label="Start fact-checking">
+            <span class="btn-verify-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c1.86 0 3.58.56 5 1.53"/><path d="M21 3l-3 3m0 0l-3-3m3 3V3"/></svg>
+              Verify with AI
+            </span>
+            <div class="btn-shimmer"></div>
+          </button>
+        </div>
+
+        <!-- Results mode (annotated HTML) -->
+        <div id="resultsMode" class="hidden">
+          <div class="results-toolbar">
+            <button class="btn-sm btn-outline" id="btnRestart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+              New check
+            </button>
+            <div class="legend">
+              <span class="legend-dot supported"></span><span>Supported</span>
+              <span class="legend-dot contradicted"></span><span>Contradicted</span>
+              <span class="legend-dot unverifiable"></span><span>Unverifiable</span>
+            </div>
+          </div>
+          <div class="annotated-output" id="annotatedOutput" aria-label="Fact-checked annotated text"></div>
+        </div>
+      </div>
+
+      <!-- CORRECTIONS PANEL -->
+      <div class="corrections-panel hidden" id="correctionsPanel">
+        <div class="corrections-header">
+          <div class="corrections-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h3>Suggested Corrections</h3>
+          <span class="corrections-badge" id="correctionsBadge">0</span>
+        </div>
+        <div class="corrections-list" id="correctionsList"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Source Documents -->
+    <section class="panel panel-right" id="panelRight" aria-label="Source Documents Panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="panel-icon right-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          Source Documents
+        </div>
+        <div class="panel-subtitle">Upload reference documents for fact-checking</div>
+      </div>
+
+      <div class="panel-body">
+        <!-- Drop zone -->
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload documents by dropping or clicking">
+          <input type="file" id="fileInput" multiple accept=".pdf,.txt" class="file-input-hidden" aria-label="Select documents" />
+          <div class="dropzone-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="dropzone-text">
+            <span class="dropzone-primary">Drop files here or <span class="dropzone-link">browse</span></span>
+            <span class="dropzone-secondary">Supports PDF and TXT — multiple files accepted</span>
+          </div>
+          <div class="dropzone-badge" id="dropzoneBadge">0 files</div>
+        </div>
+
+        <!-- File list -->
+        <div class="file-list" id="fileList" aria-label="Uploaded files list"></div>
+
+        <!-- Upload button -->
+        <button class="btn-upload" id="btnUpload" aria-label="Upload and index documents" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Index Documents
+        </button>
+
+        <!-- Index status -->
+        <div class="index-status hidden" id="indexStatus">
+          <div class="status-dot"></div>
+          <span id="indexStatusText">Ready</span>
+        </div>
+
+        <!-- Source document viewer (split-screen) -->
+        <div class="source-viewer hidden" id="sourceViewer">
+          <div class="source-viewer-header">
+            <span>📑 Source Document</span>
+            <span class="source-viewer-hint">Click a claim on the left to jump to its evidence</span>
+          </div>
+          <div class="source-viewer-body" id="sourceViewerBody"></div>
+        </div>
+
+        <!-- Evidence viewer -->
+        <div class="evidence-viewer hidden" id="evidenceViewer">
+          <div class="evidence-header">
+            <div class="evidence-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <span>Evidence Match</span>
+            <button class="evidence-close" id="evidenceClose" aria-label="Close evidence viewer">×</button>
+          </div>
+          <div class="evidence-claim-text" id="evidenceClaimText"></div>
+          <div class="evidence-meta" id="evidenceMeta"></div>
+          <blockquote class="evidence-quote" id="evidenceQuote"></blockquote>
+          <div class="evidence-reasoning" id="evidenceReasoning"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── LOADING OVERLAY ──────────────────────────────────── -->
+  <div class="loading-overlay hidden" id="loadingOverlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-spinner">
+        <svg viewBox="0 0 50 50" class="spinner-svg">
+          <circle cx="25" cy="25" r="20" fill="none" stroke="url(#spinnerGrad)" stroke-width="4" stroke-dasharray="100 55" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="spinnerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#6d28d9"/>
+              <stop offset="100%" style="stop-color:#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="loading-text" id="loadingText">Processing…</div>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="loading-step active" id="step1">
+          <div class="step-dot"></div><span>Extracting claims</span>
+        </div>
+        <div class="loading-step" id="step2">
+          <div class="step-dot"></div><span>Searching evidence</span>
+        </div>
+        <div class="loading-step" id="step3">
+          <div class="step-dot"></div><span>Verifying facts</span>
+        </div>
+        <div class="loading-step" id="step4">
+          <div class="step-dot"></div><span>Generating corrections</span>
+        </div>
+        <div class="loading-step" id="step5">
+          <div class="step-dot"></div><span>Computing trust score</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CLAIM TOOLTIP ────────────────────────────────────── -->
+  <div class="claim-tooltip hidden" id="claimTooltip" role="tooltip" aria-label="Claim details">
+    <div class="tooltip-verdict" id="tooltipVerdict"></div>
+    <div class="tooltip-confidence" id="tooltipConfidence"></div>
+    <div class="tooltip-reasoning" id="tooltipReasoning"></div>
+    <blockquote class="tooltip-evidence" id="tooltipEvidence"></blockquote>
+    <div class="tooltip-arrow"></div>
+  </div>
+
+  <!-- ─── TOAST NOTIFICATIONS ─────────────────────────────── -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

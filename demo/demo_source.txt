@@ -1,0 +1,176 @@
+METROPOLITAN GENERAL HOSPITAL
+DEPARTMENT OF INTERNAL MEDICINE
+
+CLINICAL PRACTICE GUIDELINE
+HYPERTENSION TREATMENT PROTOCOL
+Version 4.2 | Effective Date: March 2024
+Document ID: MGH-HTN-042
+
+══════════════════════════════════════════════════════════════
+
+SECTION 1: OVERVIEW AND SCOPE
+
+This guideline applies to all adult patients (age ≥ 18 years) presenting
+to Metropolitan General Hospital outpatient clinics and inpatient wards
+with a primary or secondary diagnosis of hypertension.
+
+Definition: Hypertension is defined as a sustained blood pressure (BP)
+of ≥ 130/80 mmHg recorded on two or more separate readings, taken on
+at least two different clinic visits.
+
+══════════════════════════════════════════════════════════════
+
+SECTION 2: CLASSIFICATION OF HYPERTENSION
+
+Stage        | Systolic (mmHg) | Diastolic (mmHg) | Action Required
+-------------|-----------------|------------------|------------------
+Elevated BP  | 120–129         | < 80             | Lifestyle changes only
+Stage 1 HTN  | 130–139         | 80–89            | Lifestyle + consider drug Rx
+Stage 2 HTN  | ≥ 140           | ≥ 90             | Lifestyle + drug Rx required
+Hypertensive | ≥ 180           | ≥ 120            | Immediate referral / crisis
+Crisis       |                 |                  | management protocol
+
+Patients presenting with BP ≥ 180/120 mmHg must be evaluated immediately
+for end-organ damage (acute kidney injury, hypertensive encephalopathy,
+aortic dissection, pulmonary oedema). Mean arterial pressure (MAP)
+should be reduced by no more than 25% within the first hour of
+treatment to avoid cerebral or coronary ischaemia.
+
+══════════════════════════════════════════════════════════════
+
+SECTION 3: FIRST-LINE PHARMACOLOGICAL AGENTS
+
+3.1 Thiazide Diuretics
+
+Hydrochlorothiazide (HCTZ) is the preferred thiazide diuretic.
+
+Recommended starting dose: 12.5 mg once daily
+Maximum dose: 25 mg once daily
+Monitor: Serum electrolytes at 4 weeks, then every 6 months,
+         then annually.
+
+Note: Chlorthalidone (12.5–25 mg/day) is an acceptable alternative
+with superior cardiovascular outcome data compared to HCTZ.
+
+3.2 ACE Inhibitors
+
+Ramipril is the formulary-preferred ACE inhibitor at this institution.
+
+Recommended starting dose: 2.5 mg once daily
+Titration target: 10 mg once daily
+Maximum dose: 10 mg once daily
+Monitor: Serum creatinine and potassium at 2 weeks after initiation
+         and after each dose increase.
+
+Contraindications: Pregnancy, bilateral renal artery stenosis,
+history of ACE-inhibitor-induced angioedema.
+
+3.3 ARBs (Angiotensin Receptor Blockers)
+
+Losartan is the first-line formulary ARB.
+
+Starting dose: 50 mg once daily
+Maximum dose: 100 mg once daily
+
+Alternative: Valsartan 80–320 mg once daily
+
+3.4 Calcium Channel Blockers (CCBs)
+
+Amlodipine is the recommended long-acting dihydropyridine CCB.
+
+Starting dose: 5 mg once daily
+Maximum dose: 10 mg once daily
+Preferred in: Isolated systolic hypertension, elderly patients,
+             Afro-Caribbean patients.
+
+══════════════════════════════════════════════════════════════
+
+SECTION 4: TREATMENT TARGETS
+
+Blood pressure targets are individualised based on patient profile:
+
+Patient Group                     | Target BP         | Notes
+----------------------------------|-------------------|-------------------
+General adult population          | < 130/80 mmHg     | SPRINT trial-based
+Elderly (≥ 75 years)              | < 140/90 mmHg     | Risk of falls
+CKD (without proteinuria)         | < 140/90 mmHg     | —
+CKD (with proteinuria)            | < 130/80 mmHg     | ACE/ARB preferred
+Diabetes mellitus                 | < 130/80 mmHg     | —
+Post-stroke / TIA                 | < 130/80 mmHg     | —
+
+══════════════════════════════════════════════════════════════
+
+SECTION 5: COMBINATION THERAPY
+
+When monotherapy is insufficient (BP remains above target after
+4–6 weeks at maximum tolerated dose), step up to dual therapy:
+
+Step 1 (Mono):   ACE inhibitor OR ARB OR CCB OR thiazide diuretic
+Step 2 (Dual):   ACE inhibitor/ARB + CCB, or ACE inhibitor/ARB + thiazide
+Step 3 (Triple): ACE inhibitor/ARB + CCB + thiazide diuretic
+Step 4 (Quad):   Add spironolactone 25 mg once daily (resistant HTN)
+
+Avoid: Dual ACE inhibitor + ARB combination (increased adverse events
+per ONTARGET). Avoid: Dual blockade with aldosterone antagonists
+unless CKD with proteinuria.
+
+For resistant hypertension (BP uncontrolled on ≥ 3 drugs including a
+diuretic), add spironolactone 25–50 mg once daily and refer to the
+Hypertension Specialist Clinic within 4 weeks.
+
+══════════════════════════════════════════════════════════════
+
+SECTION 6: LIFESTYLE MODIFICATIONS
+
+All patients should receive structured lifestyle counselling:
+
+- Dietary sodium: Reduce to < 2.3 g/day (100 mmol/day)
+- DASH diet: Demonstrated to reduce SBP by 8–14 mmHg
+- Alcohol: Limit to ≤ 2 units/day (men), ≤ 1 unit/day (women)
+- Physical activity: ≥ 150 minutes/week of moderate aerobic exercise
+- Weight: 1 kg weight loss ≈ 1 mmHg SBP reduction
+- Smoking cessation: Mandatory counselling for all active smokers
+
+══════════════════════════════════════════════════════════════
+
+SECTION 7: MONITORING AND FOLLOW-UP
+
+Visit Schedule:
+- Initial diagnosis: Return in 4 weeks to assess response
+- Medication change: Re-check BP in 2–4 weeks
+- Stable controlled BP: Every 6 months
+- Uncontrolled HTN: Monthly until controlled
+
+Annual labs: Fasting glucose, HbA1c, lipid panel, renal function
+(eGFR, creatinine), electrolytes, urinalysis (ACR).
+
+Home BP Monitoring: Patients are encouraged to use a validated
+home BP monitor. Home readings are accepted when the average of
+≥ 12 readings (2x daily for 7 days) meets target thresholds.
+
+══════════════════════════════════════════════════════════════
+
+SECTION 8: SPECIAL POPULATIONS
+
+8.1 Pregnancy
+- Antihypertensives of choice: Labetalol, nifedipine, methyldopa
+- ACE inhibitors and ARBs are absolutely contraindicated
+- Target BP in pregnancy: 110–150/80 mmHg
+- Severe range (≥ 160/110 mmHg): Requires urgent treatment
+
+8.2 Chronic Kidney Disease (CKD)
+- ACE inhibitors or ARBs preferred when proteinuria > 300 mg/day
+- Avoid thiazides if eGFR < 30 mL/min/1.73m²
+- Loop diuretics (furosemide) preferred in advanced CKD
+
+8.3 Heart Failure with Reduced Ejection Fraction (HFrEF)
+- ACE inhibitors or ARBs plus beta-blockers are first-line
+- Spironolactone 25 mg added for NYHA class II–IV
+- Target systolic BP: 110–130 mmHg
+
+══════════════════════════════════════════════════════════════
+
+DOCUMENT CONTROL
+Approved by: Clinical Governance Committee
+Review Date: March 2026
+Replaces: MGH-HTN-041 (Version 4.1, March 2022)
