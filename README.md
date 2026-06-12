@@ -1,4 +1,4 @@
-# 🔍 Hallucination Hunter
+# Hallucination Hunter
 
 **Automated fact-checking and attribution for LLM outputs.**
 
