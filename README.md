@@ -2,7 +2,7 @@
 
 **Automated fact-checking and attribution for LLM outputs.**
 
-Paste any AI-generated text, point it at your source documents, and Hallucination Hunter highlights every claim as **Supported**, **Contradicted**, or **Unverifiable** — with the exact evidence, a confidence score, suggested corrections, and an overall **trust score**. Click any claim to auto-scroll the source document to the paragraph it was checked against (split-screen).
+Paste any AI-generated text, point it at your source documents, and Hallucination Hunter highlights every claim as **Supported**, **Contradicted**, or **Unverifiable** - with the exact evidence, a confidence score, suggested corrections, and an overall **trust score**. Click any claim to auto-scroll the source document to the paragraph it was checked against (split-screen).
 
 Runs **fully local — no API keys, no paid services**:
 
